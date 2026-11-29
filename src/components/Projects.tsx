@@ -38,11 +38,6 @@ function ProjectCard({ project }: { project: Project }) {
           </span>
         )}
       </div>
-      <ul className={styles.meta}>
-        {project.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
     </article>
   );
 }
