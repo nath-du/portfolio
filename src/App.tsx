@@ -23,7 +23,7 @@ const pagineRoute: Record<string, PaginaRoute> = {
     },
 };
 
-export function App() {
+export default function App() {
     const percorso = window.location.pathname.replace(/\/+$/, '') || '/';
     const pagina = pagineRoute[percorso];
 
