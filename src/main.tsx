@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App'; // <-- Rimosse le parentesi graffe
+import { App } from './App';
 import { siteContent } from './data/siteContent';
 import './styles/global.css';
 
