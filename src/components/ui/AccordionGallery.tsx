@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { progetti } from "../../data/progettiInEvidenza";
 import "./AccordionGallery.css";
 
 function AccordionGallery() {
     const [attivo, setAttivo] = useState(progetti[0].id);
-    const [mobileAperto, setMobileAperto] = useState(null);
+    const [mobileAperto, setMobileAperto] = useState<string | null>(null);
 
-    const gestisciClick = (e, progetto) => {
+    const gestisciClick = (
+        e: MouseEvent<HTMLAnchorElement>,
+        progetto: (typeof progetti)[number],
+    ) => {
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
         if (!isMobile) return;
 

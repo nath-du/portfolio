@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Code2, Workflow, Server } from "lucide-react";
 import "./ServiceCards.css";
 
@@ -28,7 +28,7 @@ const servizi = [
 
 ];
 
-const animazioneCard = {
+const animazioneCard: Variants = {
     nascosto: { opacity: 0, y: 30 },
     visibile: (i: number) => ({
         opacity: 1,

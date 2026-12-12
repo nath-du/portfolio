@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { PenLine, Palette, Smartphone, ShieldCheck, Server, Search } from "lucide-react";
 import "./ListaInclusa.css";
 
@@ -11,12 +11,12 @@ const inclusi = [
     { icona: Search, titolo: "SEO di base", testo: "Farti trovare su Google da chi cerca a Padova e provincia." },
 ];
 
-const animazione = {
+const animazione: Variants = {
     nascosto: { opacity: 0, y: 20 },
     visibile: (i: number) => ({
         opacity: 1,
         y: 0,
-        transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" },
+        transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" as const },
     }),
 };
 

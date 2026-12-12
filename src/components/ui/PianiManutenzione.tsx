@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Check } from "lucide-react";
 import "./PianiManutenzione.css";
 
@@ -43,12 +43,12 @@ const piani = [
     },
 ];
 
-const animazione = {
+const animazione: Variants = {
     nascosto: { opacity: 0, y: 30 },
     visibile: (i: number) => ({
         opacity: 1,
         y: 0,
-        transition: { delay: i * 0.15, duration: 0.5, ease: "easeOut" },
+        transition: { delay: i * 0.15, duration: 0.5, ease: "easeOut" as const },
     }),
 };
 

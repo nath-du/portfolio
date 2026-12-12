@@ -99,7 +99,7 @@ const ScrollStack = ({
         if (!root || !inner || !end) return undefined;
 
         const windowed = useWindowScroll;
-        const target = windowed ? window : root;
+        const target: Window | HTMLElement = windowed ? window : root;
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const cache = new Map();
         let frame = 0;
@@ -295,7 +295,7 @@ const ScrollStack = ({
         observer.observe(root);
         observer.observe(inner);
         target.addEventListener('scroll', onScroll, { passive: true });
-        target.addEventListener('wheel', onWheel, { passive: false });
+        target.addEventListener('wheel', onWheel as EventListener, { passive: false });
         target.addEventListener('pointerdown', onPress, { passive: true });
         window.addEventListener('pointerup', onRelease, { passive: true });
         window.addEventListener('pointercancel', onRelease, { passive: true });
@@ -309,7 +309,7 @@ const ScrollStack = ({
             window.clearTimeout(rest);
             observer.disconnect();
             target.removeEventListener('scroll', onScroll);
-            target.removeEventListener('wheel', onWheel);
+            target.removeEventListener('wheel', onWheel as EventListener);
             target.removeEventListener('pointerdown', onPress);
             window.removeEventListener('pointerup', onRelease);
             window.removeEventListener('pointercancel', onRelease);

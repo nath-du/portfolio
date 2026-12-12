@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import "./BlurText.css";
 
 interface PropsBlurText {
@@ -10,14 +10,14 @@ interface PropsBlurText {
 function BlurText({ testo, className = "", delayIniziale = 0 }: PropsBlurText) {
     const parole = testo.split(" ");
 
-    const animazioneContenitore = {
+    const animazioneContenitore: Variants = {
         visibile: {
             transition: { staggerChildren: 0.1, delayChildren: delayIniziale },
         },
         nascosto: {},
     };
 
-    const animazioneParola = {
+    const animazioneParola: Variants = {
         nascosto: { 
             filter: "blur(10px)", 
             opacity: 0, 
@@ -27,7 +27,7 @@ function BlurText({ testo, className = "", delayIniziale = 0 }: PropsBlurText) {
             filter: "blur(0px)", 
             opacity: 1, 
             y: 0,
-            transition: { duration: 0.8, ease: "easeOut" }
+            transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
         },
     };
 
