@@ -1,0 +1,114 @@
+.cta-banner {
+    position: relative;
+    background-color: var(--navy-darker);
+    padding: var(--spazio-xl) 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cta-banner__sfondo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.cta-banner__griglia {
+    position: absolute;
+    inset: -50%;
+    background-image: 
+        linear-gradient(to right, rgba(242, 240, 232, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 240, 232, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: muoviGriglia 20s linear infinite;
+    transform-origin: center;
+}
+
+.cta-banner__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232, 75, 50, 0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: pulsaGlow 4s ease-in-out infinite;
+}
+
+.cta-banner__contenuto {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cta-banner__titolo {
+    color: var(--sand);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--spazio-sm);
+}
+
+.cta-banner__descrizione {
+    color: var(--sand-muted);
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: var(--spazio-lg);
+}
+
+.cta-banner__bottone {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--orange);
+    color: #fff;
+    font-family: var(--font-testo);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 16px 40px;
+    border-radius: 40px;
+    overflow: hidden;
+    transition: transform var(--transizione-media), box-shadow var(--transizione-media);
+}
+
+.cta-banner__bottone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(232, 75, 50, 0.3);
+}
+
+.cta-banner__bottone-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes muoviGriglia {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, 40px); }
+}
+
+@keyframes pulsaGlow {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}

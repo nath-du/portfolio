@@ -1,0 +1,31 @@
+.logo-loop {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--sand);
+    padding: var(--spazio-lg) 0;
+    border-bottom: 1px solid var(--sand-muted);
+}
+
+.logo-loop__track {
+    display: flex;
+    gap: var(--spazio-xl);
+    width: max-content;
+    animation: scorri 20s linear infinite;
+}
+
+.logo-loop__item img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.6;
+    transition: opacity var(--transizione-veloce);
+}
+
+.logo-loop__item img:hover {
+    opacity: 1;
+}
+
+@keyframes scorri {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}

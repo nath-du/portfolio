@@ -1,0 +1,99 @@
+.service-cards {
+    background-color: var(--sand);
+}
+
+.service-cards__titolo {
+    margin-bottom: var(--spazio-lg);
+    text-align: left;
+}
+
+.service-cards__griglia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spazio-md);
+}
+
+.service-card {
+    background-color: #fff;
+    border: 1px solid var(--sand-muted);
+    border-radius: var(--radius-md);
+    padding: var(--spazio-lg) var(--spazio-md);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: border-color var(--transizione-media), transform var(--transizione-media), box-shadow var(--transizione-media);
+    height: 100%;
+}
+
+.service-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(10, 26, 51, 0.05);
+}
+
+.service-card__icona-wrapper {
+    color: var(--navy);
+    background-color: var(--sand-muted);
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spazio-md);
+    transition: background-color var(--transizione-media), color var(--transizione-media);
+}
+
+.service-card:hover .service-card__icona-wrapper {
+    background-color: var(--orange);
+    color: #fff;
+}
+
+.service-card__titolo {
+    font-size: 1.3rem;
+    margin-bottom: var(--spazio-xs);
+    color: var(--navy-darker);
+}
+
+.service-card__descrizione {
+    color: var(--navy);
+    opacity: 0.8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: var(--spazio-md);
+    flex-grow: 1;
+}
+
+.service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--orange);
+    transition: gap var(--transizione-veloce);
+}
+
+.service-card:hover .service-card__link {
+    gap: 12px;
+}
+
+.service-card__freccia {
+    transition: transform var(--transizione-veloce);
+}
+
+@media (max-width: 900px) {
+    .service-cards__griglia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .service-cards__griglia {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-card {
+        padding: var(--spazio-md);
+    }
+}

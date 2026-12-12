@@ -1,39 +1,44 @@
-import { useEffect, type ReactNode } from 'react';
-import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { PaginaSviluppoWeb } from './pages/PaginaSviluppoWeb';
-import { siteContent } from './data/siteContent';
+import { useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ui/ScrollToTop";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
+import SviluppoWeb from "./pages/SviluppoWeb";
+import Automazioni from "./pages/Automazioni";
+import ServerReti from "./pages/ServerReti";
+import Progetti from "./pages/Progetti";
+import Contatti from "./pages/Contatti";
+import NotFound from "./pages/NotFound";
 
-type PaginaRoute = {
-    contenuto: ReactNode;
-    titolo: string;
-    descrizione: string;
-};
-
-const pagineRoute: Record<string, PaginaRoute> = {
-    '/': {
-        contenuto: <HomePage />,
-        titolo: siteContent.seo.title,
-        descrizione: siteContent.seo.description,
-    },
-    [siteContent.pages.sviluppoWeb.percorso]: {
-        contenuto: <PaginaSviluppoWeb />,
-        titolo: siteContent.pages.sviluppoWeb.titoloSeo,
-        descrizione: siteContent.pages.sviluppoWeb.descrizioneSeo,
-    },
-};
-
-export function App() {
-    const percorso = window.location.pathname.replace(/\/+$/, '') || '/';
-    const pagina = pagineRoute[percorso];
-
+function ExternalRedirect({ to }: { to: string }) {
     useEffect(() => {
-        document.title = pagina?.titolo ?? `Pagina non trovata — ${siteContent.brand.name}`;
-        const metaDescrizione = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-        if (metaDescrizione) {
-            metaDescrizione.content = pagina?.descrizione ?? 'La pagina richiesta non è disponibile.';
-        }
-    }, [pagina]);
-
-    return pagina?.contenuto ?? <NotFoundPage />;
+        window.location.replace(to);
+    }, [to]);
+    return null;
 }
+
+function App() {
+    return (
+        <>
+            <ScrollToTop />
+
+            <Routes>
+                <Route element={<Layout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/sviluppo-web" element={<SviluppoWeb />} />
+                    <Route path="/automazioni" element={<Automazioni />} />
+                    <Route path="/server-reti" element={<ServerReti />} />
+                    <Route path="/progetti" element={<Progetti />} />
+                    <Route path="/contatti" element={<Contatti />} />
+
+                    <Route path="/cookie-policy" element={<ExternalRedirect to="/cookie-policy.html" />} />
+                    <Route path="/privacy-policy" element={<ExternalRedirect to="/privacy-policy.html" />} />
+
+                    <Route path="*" element={<NotFound />} />
+                </Route>
+            </Routes>
+        </>
+    );
+}
+
+export default App;

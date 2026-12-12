@@ -1,0 +1,15 @@
+.logo {
+    height: 32px;
+    width: auto;
+    display: block;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.logo--grande {
+    height: 48px;
+}
+
+.logo--piccolo {
+    height: 24px;
+}

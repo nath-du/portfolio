@@ -1,0 +1,111 @@
+.sviluppo-web {
+    background-color: var(--sand);
+}
+
+.sw-hero {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--navy-darker);
+    overflow: hidden;
+    padding-bottom: 100px;
+}
+
+.sw-hero__video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.sw-hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sw-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10, 26, 51, 0.4) 0%, rgba(10, 26, 51, 0.8) 100%);
+}
+
+.sw-hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(to bottom, rgba(242, 240, 232, 0) 0%, var(--sand) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sw-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding-top: var(--spazio-xl);
+}
+
+.sw-hero__etichetta {
+    display: inline-block;
+    font-family: var(--font-titoli);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--orange);
+    margin-bottom: var(--spazio-xs);
+}
+
+.sw-hero__titolo {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spazio-md);
+    color: var(--sand);
+}
+
+.sw-hero__sottotitolo {
+    font-size: 1.3rem;
+    color: var(--sand-muted);
+    font-weight: 500;
+    margin-bottom: var(--spazio-xs);
+    line-height: 1.4;
+}
+
+.sw-hero__descrizione {
+    font-size: 1.05rem;
+    color: var(--sand-muted);
+    opacity: 0.9;
+    margin-bottom: var(--spazio-md);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.sw-sezione {
+    padding-top: var(--spazio-xl);
+    padding-bottom: var(--spazio-xl);
+}
+
+.sw-sezione--alt {
+    background-color: var(--sand-muted);
+}
+
+.sw-sezione h2 {
+    margin-bottom: var(--spazio-sm);
+}
+
+.sw-intro {
+    color: var(--navy);
+    opacity: 0.8;
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-bottom: var(--spazio-lg);
+    line-height: 1.6;
+}

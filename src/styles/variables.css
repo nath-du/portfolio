@@ -1,0 +1,27 @@
+:root {
+    --sand: #f2f0e8;
+    --sand-muted: #e8e5da;
+    --navy: #153158;
+    --navy-deep: #0f2647;
+    --navy-darker: #0a1a33;
+    --orange: #e84b32;
+
+    --font-titoli: "Space Grotesk", sans-serif;
+    --font-testo: "Inter", sans-serif;
+
+    --larghezza-max: 1200px;
+    --padding-laterale: 24px;
+
+    --spazio-xs: 8px;
+    --spazio-sm: 16px;
+    --spazio-md: 24px;
+    --spazio-lg: 48px;
+    --spazio-xl: 80px;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    --transizione-veloce: 0.2s ease;
+    --transizione-media: 0.3s ease;
+}
